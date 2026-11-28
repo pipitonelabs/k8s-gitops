@@ -18,7 +18,7 @@ spec:
           app:
             image:
               repository: ghcr.io/metacubex/metacubexd
-              tag: v1.277.1@sha256:ad609ea8747dc757ce5cf01e4ec176176e5d1523fa1dc09d2b9cda051f7a4c5e
+              tag: v1.278.0@sha256:d9424145c26048011ad441a09af828bdaed310d944032db6af4e197259e9cecc
             probes:
               liveness: &probes
                 enabled: true
