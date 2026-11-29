@@ -31,7 +31,15 @@ spec:
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: media
+            app.kubernetes.io/name: radarr-4k
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: media
             app.kubernetes.io/name: sonarr
+    - toEndpoints:
+        - matchLabels:
+            io.kubernetes.pod.namespace: media
+            app.kubernetes.io/name: sonarr-4k
     - toEndpoints:
         - matchLabels:
             io.kubernetes.pod.namespace: media

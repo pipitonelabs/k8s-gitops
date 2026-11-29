@@ -1,0 +1,43 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: radarr-4k-cache
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      storage: 15Gi
+  storageClassName: ceph-block
+---
+# Same superheavy export as the other media apps; a PV binds to one claim, so each app gets its own
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: radarr-4k-superheavy-media
+spec:
+  accessModes: ["ReadWriteMany"]
+  capacity:
+    storage: 1Mi
+  claimRef:
+    name: radarr-4k-superheavy-media
+    namespace: media
+  # Explicit options override the nfsvers=3 server default in nfsmount.conf
+  mountOptions: ["nfsvers=4.1", "hard", "noatime"]
+  nfs:
+    server: superheavy.internal
+    path: /media
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: radarr-4k-superheavy-media
+spec:
+  accessModes: ["ReadWriteMany"]
+  resources:
+    requests:
+      storage: 1Mi
+  storageClassName: ""
+  volumeName: radarr-4k-superheavy-media
