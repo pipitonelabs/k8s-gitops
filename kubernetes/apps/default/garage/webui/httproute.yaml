@@ -1,0 +1,20 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/gateway.networking.k8s.io/httproute_v1.json
+# Garage v2.6.0+ serves its web admin UI on the admin API port (3903); login takes a Garage admin token.
+# The route also exposes the admin API itself, so it stays internal and behind the OIDC SecurityPolicy.
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: garage-webui
+  annotations:
+    gatus.home-operations.com/endpoint: |-
+      group: default
+spec:
+  hostnames: ["garage.pipitonelabs.com"]
+  parentRefs:
+    - name: envoy-internal
+      namespace: networking
+  rules:
+    - backendRefs:
+        - name: garage
+          port: 3903
