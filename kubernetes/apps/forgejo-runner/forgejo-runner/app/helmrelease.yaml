@@ -91,7 +91,7 @@ spec:
           dind:
             image:
               repository: docker.io/library/docker
-              tag: 29.10.1-dind@sha256:788c403e819858c41171119a6fa32ac79431d3ea5b50596a9712a5a7db5a1679
+              tag: 29.10.2-dind@sha256:ea4198646b458d9ba65d6d44df09d10552b16f0daf72d19444efbaa0f1c5728e
             env:
               DOCKER_TLS_CERTDIR: /certs
             resources:
