@@ -4,8 +4,8 @@ kind: CronJob
 metadata:
   name: etcd-defrag
 spec:
-  # Monthly: etcd is never auto-defragmented, so the database drifts past the 50% fragmentation alert threshold
-  schedule: 30 4 1 * *
+  # Weekly: etcd is never auto-defragmented, and a busy week of merges can push it past the 50% fragmentation alert threshold
+  schedule: 30 4 * * 0
   concurrencyPolicy: Forbid
   successfulJobsHistoryLimit: 3
   failedJobsHistoryLimit: 3
