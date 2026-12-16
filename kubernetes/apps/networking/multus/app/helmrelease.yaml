@@ -30,7 +30,7 @@ spec:
           multus:
             image:
               repository: ghcr.io/k8snetworkplumbingwg/multus-cni
-              tag: latest@sha256:945f143d09ea0f55205c6e50f9fcf85ac7c54696d0f01d4cbfb194fe642035e2
+              tag: latest@sha256:6106aa52f5422f5fd9209ae466ac9a70801d0dabb4f4ba21043b2c79a9d5fb23
             args:
               - --cleanup-config-on-exit
             resources:
