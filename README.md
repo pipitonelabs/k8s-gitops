@@ -88,7 +88,7 @@ Plex transcodes on an Intel iGPU (Talos `i915` and `intel-ucode` extensions, [In
 | `postgres17` | Shared [CloudNativePG](https://github.com/cloudnative-pg/cloudnative-pg) cluster for Authentik, Atuin, Forgejo, Reactive Resume, and TaskView |
 | `outline` | Dedicated PostgreSQL cluster for Outline |
 | `tradeforge-pg` | Dedicated PostgreSQL cluster for TradeForge, which reaches it through PostgREST and Supabase Realtime |
-| [Dragonfly](https://github.com/dragonflydb/dragonfly) | Redis-compatible cache for Authentik and Outline |
+| [Dragonfly](https://github.com/dragonflydb/dragonfly) | Redis-compatible cache for Outline |
 
 ### Virtual Machines
 
