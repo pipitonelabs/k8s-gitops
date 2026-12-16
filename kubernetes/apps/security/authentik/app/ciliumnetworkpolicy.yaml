@@ -30,14 +30,6 @@ spec:
               protocol: TCP
     - toEndpoints:
         - matchLabels:
-            io.kubernetes.pod.namespace: security
-            app.kubernetes.io/name: dragonfly
-      toPorts:
-        - ports:
-            - port: "6379"
-              protocol: TCP
-    - toEndpoints:
-        - matchLabels:
             io.kubernetes.pod.namespace: default
             app.kubernetes.io/name: smtp-relay
       toPorts:

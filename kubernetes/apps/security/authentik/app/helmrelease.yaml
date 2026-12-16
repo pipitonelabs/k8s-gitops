@@ -68,8 +68,6 @@ spec:
             name: authentik-secret
     authentik:
       log_level: info
-      redis:
-        host: authentik-dragonfly.security.svc.cluster.local
       email:
         host: smtp-relay.default.svc.cluster.local
         port: 2525
