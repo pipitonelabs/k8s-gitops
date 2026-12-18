@@ -18,15 +18,13 @@
       automerge: false,
     },
     {
-      description: "Auto-merge OCI Charts",
+      description: "Auto-merge all kube-prometheus-stack chart updates, including major",
       matchDatasources: ["docker"],
       automerge: true,
       automergeType: "pr",
-      matchUpdateTypes: ["patch"],
       matchPackageNames: [
         "/^ghcr\\.io\\/prometheus-community\\/charts\\/kube-prometheus-stack$/",
       ],
-      minimumReleaseAge: "3 days",
       ignoreTests: false,
     },
     {
