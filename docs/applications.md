@@ -55,7 +55,7 @@ What Flux deploys, by namespace. Each lives in `kubernetes/apps/<namespace>/`.
 | `networking` | crowdsec | Log-based threat detection |
 | `networking` | echo-server | Request testing |
 | `networking` | network-optimizer | UniFi analysis |
-| `networking` | sing-box, sing-box-dashboard | Proxy and its dashboard |
+| `networking` | sing-box | Proxy |
 | `networking` | tailscale-operator | Private remote access |
 | `observability` | kube-prometheus-stack, karma, silence-operator | Metrics and alerts |
 | `observability` | grafana | Dashboards |
