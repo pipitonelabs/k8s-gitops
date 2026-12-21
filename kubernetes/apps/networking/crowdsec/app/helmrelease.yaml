@@ -70,8 +70,6 @@ spec:
 
     agent:
       acquisition:
-        # Also matches sing-box-dashboard pods; the parser filter only
-        # matches REALITY failure lines, so that is harmless.
         - namespace: networking
           podName: sing-box-*
           program: sing-box
