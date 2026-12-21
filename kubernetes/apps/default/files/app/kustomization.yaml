@@ -7,3 +7,4 @@ resources:
   - ./helmrelease.yaml
   - ./pvc.yaml
   - ./securitypolicy.yaml
+  - ./tailscale-ingress.yaml
