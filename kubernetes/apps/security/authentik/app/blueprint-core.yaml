@@ -122,11 +122,7 @@ data:
                 return user.username
             except:
                 return ''
-          placeholder: |-
-            try:
-                return user.username
-            except:
-                return ''
+          placeholder: Username
           order: 200
       - id: field-name
         model: authentik_stages_prompt.prompt
@@ -142,11 +138,7 @@ data:
                 return user.name
             except:
                 return ''
-          placeholder: |-
-            try:
-                return user.name
-            except:
-                return ''
+          placeholder: Full name
           order: 201
       - id: field-email
         model: authentik_stages_prompt.prompt
@@ -162,11 +154,7 @@ data:
                 return user.email
             except:
                 return ''
-          placeholder: |-
-            try:
-                return user.email
-            except:
-                return ''
+          placeholder: Email
           order: 202
       - id: field-locale
         model: authentik_stages_prompt.prompt
