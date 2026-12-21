@@ -7,6 +7,7 @@ What Flux deploys, by namespace. Each lives in `kubernetes/apps/<namespace>/`.
 | Namespace | App | Purpose |
 |---|---|---|
 | `default` | blog | Personal blog |
+| `default` | files | Read-only file sharing from superheavy |
 | `default` | forgejo | Self-hosted Git |
 | `default` | garage, garage-webui | S3 object storage and its UI |
 | `default` | graph-mock | Microsoft Graph emulator for testing |

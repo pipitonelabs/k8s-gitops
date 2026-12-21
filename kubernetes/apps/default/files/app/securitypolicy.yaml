@@ -1,0 +1,32 @@
+---
+# yaml-language-server: $schema=https://kube-schemas.pages.dev/gateway.envoyproxy.io/securitypolicy_v1alpha1.json
+apiVersion: gateway.envoyproxy.io/v1alpha1
+kind: SecurityPolicy
+metadata:
+  name: files
+spec:
+  targetRefs:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      name: files
+  oidc:
+    provider:
+      issuer: https://sso.pipitonelabs.com/application/o/files
+      # Static endpoints so the controller never needs the discovery document (see karma).
+      authorizationEndpoint: https://sso.pipitonelabs.com/application/o/authorize/
+      tokenEndpoint: https://sso.pipitonelabs.com/application/o/token/
+    clientID: files
+    clientSecret:
+      name: files-oidc
+    redirectURL: https://files.pipitonelabs.com/oauth2/callback
+    logoutPath: /oauth2/logout
+    cookieNames:
+      accessToken: AccessToken-files
+      idToken: IdToken-files
+    # Background fetch/XHR gets a 401 instead of a login redirect (see karma).
+    denyRedirect:
+      headers:
+        - name: Sec-Fetch-Dest
+          type: Exact
+          value: empty
+    scopes: [openid, email, profile]

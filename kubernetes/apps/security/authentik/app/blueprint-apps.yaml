@@ -332,6 +332,50 @@ data:
         attrs:
           enabled: true
 
+      # --- files (read-only shareout file server; Envoy SecurityPolicy) ------
+      - id: files-provider
+        model: authentik_providers_oauth2.oauth2provider
+        identifiers:
+          name: files
+        attrs:
+          client_type: confidential
+          client_id: files
+          grant_types:
+            - authorization_code
+            - refresh_token
+          client_secret: !Env FILES_OIDC_CLIENT_SECRET
+          access_token_validity: days=1
+          refresh_token_validity: days=30
+          signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
+          authorization_flow: !Find [authentik_flows.flow, [slug, provider-authorization-implicit-consent]]
+          authentication_flow: !Find [authentik_flows.flow, [slug, authentication-flow]]
+          invalidation_flow: !Find [authentik_flows.flow, [slug, invalidation-flow]]
+          property_mappings:
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+            - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
+          redirect_uris:
+            - matching_mode: strict
+              url: https://files.pipitonelabs.com/oauth2/callback
+      - id: files-app
+        model: authentik_core.application
+        identifiers:
+          slug: files
+        attrs:
+          name: Files
+          provider: !KeyOf files-provider
+          group: Self Hosted
+          open_in_new_tab: true
+          meta_launch_url: https://files.pipitonelabs.com/
+          policy_engine_mode: all
+      - model: authentik_policies.policybinding
+        identifiers:
+          target: !KeyOf files-app
+          group: !Find [authentik_core.group, [name, File Share]]
+          order: 0
+        attrs:
+          enabled: true
+
       # --- taskview (native OIDC, configured in the org's SSO settings) ----
       # The callback is /module/sso/callback/<config id>, where the id is
       # assigned when the SSO config is created in TaskView, so the redirect
