@@ -88,7 +88,7 @@ spec:
           app:
             image:
               repository: ghcr.io/ozark-connect/speedtest
-              tag: 2.12.5@sha256:ea45173d9cf6367fa45a13de8c59bd49ff709fb0701480fe0af84de33150c3ae
+              tag: 2.12.6@sha256:63211502b1edf1f30e6750bb0792f73f7ad009e16d09fa46b1c3157a59bfad52
             env: *env
             probes:
               liveness: &speedtestProbes
