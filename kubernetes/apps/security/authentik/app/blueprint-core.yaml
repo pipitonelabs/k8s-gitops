@@ -41,6 +41,9 @@ data:
       - model: authentik_core.group
         identifiers: {name: Grafana Admins}
         attrs: {is_superuser: false}
+      - model: authentik_core.group
+        identifiers: {name: File Share}
+        attrs: {is_superuser: false}
 
       # --- Kubernetes service connection (for outposts) -------------------
       - model: authentik_outposts.kubernetesserviceconnection

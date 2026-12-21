@@ -6,6 +6,7 @@ components:
   - ../../components/namespace
 resources:
   - ./blog/ks.yaml
+  - ./files/ks.yaml
   - ./garage/ks.yaml
   - ./minecraft/ks.yaml
   - ./outline/ks.yaml

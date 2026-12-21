@@ -1,0 +1,34 @@
+---
+# Read-only mount of the superheavy "shareout" share. Files are added from a workstation over SMB;
+# the cluster only serves them.
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: files-superheavy-shareout
+spec:
+  accessModes: ["ReadOnlyMany"]
+  capacity:
+    storage: 1Mi
+  claimRef:
+    name: files-superheavy-shareout
+    namespace: default
+  # Explicit options override the nfsvers=3 server default in nfsmount.conf
+  mountOptions: ["nfsvers=4.1", "hard", "noatime", "ro"]
+  nfs:
+    server: superheavy.internal
+    path: /shareout
+    readOnly: true
+  persistentVolumeReclaimPolicy: Retain
+  storageClassName: ""
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: files-superheavy-shareout
+spec:
+  accessModes: ["ReadOnlyMany"]
+  resources:
+    requests:
+      storage: 1Mi
+  storageClassName: ""
+  volumeName: files-superheavy-shareout
