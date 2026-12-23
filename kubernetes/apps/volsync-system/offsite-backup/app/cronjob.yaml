@@ -114,9 +114,22 @@ spec:
                   export RCLONE_CONFIG_GARAGE_ACCESS_KEY_ID="$GARAGE_ACCESS_KEY_ID"
                   export RCLONE_CONFIG_GARAGE_SECRET_ACCESS_KEY="$GARAGE_SECRET_ACCESS_KEY"
 
-                  # $3 = --max-delete guard (default 50) against mirroring a wiped source
+                  count() {
+                    n="$(rclone size "$1" --fast-list --json | sed -nE 's/.*"count":([0-9]+).*/\1/p')"
+                    [ -n "$n" ] || { echo "ERROR: cannot count files in $1" >&2; return 1; }
+                    echo "$n"
+                  }
+
+                  # Refuse to mirror a source holding under half the files of its copy: it was probably
+                  # wiped. $3 = --max-delete (default 50) also caps deletions, but only per attempt.
                   sync() {
                     echo "==> $1 -> $2"
+                    src="$(count "$1")"
+                    dst="$(count "$2")"
+                    if [ $((src * 2)) -lt "$dst" ]; then
+                      echo "ERROR: $1 has $src files but $2 has $dst, not syncing" >&2
+                      return 1
+                    fi
                     rclone sync "$1" "$2" --max-delete "${3:-50}" --fast-list --transfers 4 --stats-one-line -v
                   }
 
