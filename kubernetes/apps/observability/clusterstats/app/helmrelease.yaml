@@ -22,7 +22,7 @@ spec:
           app:
             image:
               repository: ghcr.io/pipitonelabs/clusterstats
-              tag: latest@sha256:7585957dbac6fba90b7e28551785aca603eaf78d360c77bc5611ed615aa94559
+              tag: latest@sha256:a9d9b42dee518c3fdb5e35655433d75e0945fef26ba0d5c50b1a029e2bccc3ba
             env:
               TZ: America/New_York
             envFrom:
