@@ -727,7 +727,7 @@ spec:
         {
           "id": 14,
           "type": "bargauge",
-          "title": "Snapshots in the last 3h (expect 3 per app)",
+          "title": "Snapshots in the last 3h (expect 3 per hourly app)",
           "description": "",
           "datasource": {
             "type": "prometheus",
@@ -739,7 +739,7 @@ spec:
                 "type": "prometheus",
                 "uid": "prometheus"
               },
-              "expr": "sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\"}[3h]))",
+              "expr": "sum by (obj_namespace, obj_name) (increase(volsync_sync_duration_seconds_count{role=\"source\",obj_name!=\"gitlab\"}[3h]))",
               "legendFormat": "{{obj_namespace}}/{{obj_name}}",
               "instant": true,
               "range": false,
@@ -814,7 +814,7 @@ spec:
           ],
           "gridPos": {
             "h": 6,
-            "w": 16,
+            "w": 13,
             "x": 8,
             "y": 15
           },
@@ -845,6 +845,71 @@ spec:
             "tooltip": {
               "mode": "multi"
             }
+          }
+        },
+        {
+          "id": 23,
+          "type": "stat",
+          "title": "GitLab: last backup (daily)",
+          "description": "",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "prometheus"
+          },
+          "targets": [
+            {
+              "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+              },
+              "expr": "time() - max(max_over_time(timestamp(increase(volsync_sync_duration_seconds_count{role=\"source\",obj_name=\"gitlab\"}[5m]) > 0)[7d:5m]))",
+              "legendFormat": "__auto",
+              "instant": true,
+              "range": false,
+              "format": "time_series",
+              "refId": "A"
+            }
+          ],
+          "gridPos": {
+            "h": 6,
+            "w": 3,
+            "x": 21,
+            "y": 15
+          },
+          "fieldConfig": {
+            "defaults": {
+              "unit": "s",
+              "thresholds": {
+                "mode": "absolute",
+                "steps": [
+                  {
+                    "color": "green",
+                    "value": null
+                  },
+                  {
+                    "color": "yellow",
+                    "value": 93600
+                  },
+                  {
+                    "color": "red",
+                    "value": 108000
+                  }
+                ]
+              }
+            },
+            "overrides": []
+          },
+          "options": {
+            "colorMode": "background",
+            "graphMode": "none",
+            "reduceOptions": {
+              "calcs": [
+                "lastNotNull"
+              ],
+              "fields": "",
+              "values": false
+            },
+            "textMode": "auto"
           }
         },
         {
