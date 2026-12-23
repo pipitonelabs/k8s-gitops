@@ -120,7 +120,8 @@ spec:
                     rclone sync "$1" "$2" --max-delete "${3:-50}" --fast-list --transfers 4 --stats-one-line -v
                   }
 
-                  sync /data/apps/postgres secure:postgres
+                  # Dump rotation prunes ~45 files a night, more when weekly/monthly dumps expire too
+                  sync /data/apps/postgres secure:postgres 75
                   sync /data/apps/etcd secure:etcd
                   # Barman 30d retention can prune thousands of WAL files in one night
                   for bucket in cloudnative-pg tradeforge-pg outline-pg; do

@@ -45,14 +45,18 @@ spec:
       rules:
         - alert: BackupJobFailed
           expr: |-
-            (kube_job_status_failed > 0)
+            (
+              kube_job_status_failed > 0
+              unless on (namespace, job_name)
+              kube_job_status_succeeded > 0
+            )
             * on (namespace, job_name) group_left (owner_name)
             kube_job_owner{owner_kind="CronJob", owner_name=~"offsite-backup|etcd-backup|.*-pg-backups"}
           annotations:
             summary: >-
               Backup job {{ $labels.namespace }}/{{ $labels.job_name }} failed
             description: >-
-              A Job created by CronJob {{ $labels.namespace }}/{{ $labels.owner_name }} has failed pods.
+              A Job created by CronJob {{ $labels.namespace }}/{{ $labels.owner_name }} has failed pods and has not succeeded on retry.
               Check the job logs with `kubectl -n {{ $labels.namespace }} logs job/{{ $labels.job_name }}`.
           for: 5m
           labels:
