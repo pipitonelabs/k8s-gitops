@@ -4,6 +4,18 @@ kind: Kustomization
 namespace: default
 components:
   - ../../components/namespace
+patches:
+  - target:
+      kind: Namespace
+    patch: |-
+      apiVersion: v1
+      kind: Namespace
+      metadata:
+        name: not-used
+        annotations:
+          # GitLab's files belong to several users, so its backup needs root. This is per
+          # namespace: every VolSync job in default runs as root.
+          volsync.backube/privileged-movers: "true"
 resources:
   - ./blog/ks.yaml
   - ./files/ks.yaml
