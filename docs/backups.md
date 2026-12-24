@@ -15,7 +15,6 @@ Times are UTC.
 | Logical dumps of six databases | Every 4 hours at :05 | NFS | 7 daily, 4 weekly, 6 monthly |
 | etcd | 03:15 | NFS | 7 days |
 | Kopia maintenance | Every 6 hours at :30 | Kopia on NFS | Not applicable |
-| GitLab volume | 02:45 | Its own Kopia repository on NFS, not copied offsite | 7 daily, 4 weekly, 6 monthly |
 | Offsite copy | 04:20 | Offsite S3 | A mirror |
 
 The offsite copy contains the Kopia repository, the dumps, the etcd snapshots, and the contents of the five
