@@ -79,4 +79,3 @@ What Flux deploys, by namespace. Each lives in `kubernetes/apps/<namespace>/`.
 | budget | Commented out of its namespace |
 | home-assistant | Commented out. See [Home Assistant](home-assistant.md) |
 | homebridge | Commented out |
-| snmp-exporter | Commented out |
