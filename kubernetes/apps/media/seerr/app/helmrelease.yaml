@@ -65,6 +65,22 @@ spec:
         fsGroup: 100
         fsGroupChangePolicy: OnRootMismatch
     persistence:
+      branding:
+        type: configMap
+        name: seerr-branding
+        globalMounts:
+          - path: /app/public/logo_full.svg
+            subPath: logo.svg
+            readOnly: true
+          - path: /app/public/logo_stacked.svg
+            subPath: logo.svg
+            readOnly: true
+          - path: /app/public/favicon-16x16.png
+            subPath: favicon-16x16.png
+            readOnly: true
+          - path: /app/public/favicon-32x32.png
+            subPath: favicon-32x32.png
+            readOnly: true
       config:
         existingClaim: "{{ .Release.Name }}"
         globalMounts:

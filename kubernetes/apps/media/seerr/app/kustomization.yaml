@@ -6,3 +6,12 @@ resources:
   - ./externalsecret.yaml
   - ./helmrelease.yaml
   - ./pvc.yaml
+configMapGenerator:
+  - name: seerr-branding
+    files:
+      # .bin because Flux leaves *.png out of the Git source
+      - ./resources/logo.svg
+      - favicon-16x16.png=./resources/favicon-16x16.bin
+      - favicon-32x32.png=./resources/favicon-32x32.bin
+generatorOptions:
+  disableNameSuffixHash: true
