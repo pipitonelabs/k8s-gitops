@@ -21,7 +21,7 @@ spec:
           build:
             image:
               repository: docker.io/zensical/zensical
-              tag: 0.1.8@sha256:9145cea561ea585f78ef82f6f183e52bab51a5f87517f37d1cea19fc116b1858
+              tag: 0.1.9@sha256:501f58ad4be0bdffa566cd722df74530c847cb0329a75e951a829d88fc5dfeb1
             command:
               - /bin/sh
               - -ec
